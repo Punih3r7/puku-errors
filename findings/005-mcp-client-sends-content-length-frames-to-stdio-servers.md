@@ -1,0 +1,57 @@
+# 005 — Puku's MCP client sends Content-Length frames; a newline-delimited stdio server times out on initialize
+
+- **Status:** reproduced by hand against one server (ours) and confirmed in Puku's bundled source; not yet tried against a third-party server
+- **Severity:** wrong-output / blocker for affected servers (the server never connects, tools never appear)
+- **Puku version:** 1.110.29, extension `puku-mcp` 0.0.1
+
+## What happened
+A stdio MCP server registered in `.puku/mcp.json` failed to connect. Puku's MCP log shows, twice:
+
+```
+[WARN] [client] connect failed
+  "server": "raft-chaos-arena"
+  "message": "MCP RPC timeout: initialize"
+```
+
+The agent then correctly reported that the server's tools were not in its tool list.
+
+## Cause found in the bundled source
+`/opt/puku-editor/resources/app/extensions/puku-mcp/src/jsonrpc.ts`:
+
+- `encodeFrame()` always writes `Content-Length: <n>\r\n\r\n` followed by the JSON body, with **no trailing newline**.
+- `client.ts` (the spawn code) writes every message to the child's stdin through `encodeFrame`.
+- `FrameReader` (reading from the server) accepts both Content-Length frames and newline-delimited JSON.
+
+So Puku can read either style, but it only writes the language-server style.
+
+A server that reads one JSON message per line (the framing I understand the MCP stdio transport to specify; please check against the current spec) never sees a newline after the body, so it never answers `initialize`.
+
+## Reproduction (no editor needed)
+Server: `node mcp/server.mjs` from the Punih3r7/raft project (a newline-delimited server).
+
+```bash
+B='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"t","version":"0"}}}'
+
+# A) newline-delimited: replies with the initialize result
+printf '%s\n' "$B" | node mcp/server.mjs
+
+# B) exactly what Puku's encodeFrame sends, stdin held open: no initialize reply,
+#    only a -32700 parse error (id null) for the header line
+( printf 'Content-Length: %d\r\n\r\n%s' "${#B}" "$B"; sleep 6 ) | node mcp/server.mjs
+```
+
+Result A: `{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05",...}}`
+Result B: `{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"invalid JSON: ..."}}` and nothing else.
+
+## Why it matters
+- Servers that follow newline-delimited stdio framing may be unable to connect from Puku, with only a timeout message in the log.
+- The editor shows no clear error to the user; the symptom is that the tools silently do not appear.
+
+## Not yet checked
+- Whether a widely used third-party stdio server (for example one built on the official SDK) also times out. I only tested our own server.
+- Whether Puku has a setting or server option that switches the framing.
+
+## Workaround
+Make the server accept both framings and reply in the framing of each request. A fix is queued in the project (prompt 23).
+
+Authored from Puku's source and log plus a manual reproduction on the author's own machine. If confirmed on a third-party server, report privately to the maintainers.
