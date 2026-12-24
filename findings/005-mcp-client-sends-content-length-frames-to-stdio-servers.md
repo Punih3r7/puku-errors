@@ -55,3 +55,13 @@ Result B: `{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"invalid 
 Make the server accept both framings and reply in the framing of each request. A fix is queued in the project (prompt 23).
 
 Authored from Puku's source and log plus a manual reproduction on the author's own machine. If confirmed on a third-party server, report privately to the maintainers.
+
+## Follow-up (same day)
+After the server was changed to accept both framings and `.puku/mcp.json` gained a second entry, Puku's MCP host process
+spawned both server entries, and the agent's tool list then contained the server's 8 tools. An AI-driven session through
+those tools ran and its log was independently replayed on a fresh server with an identical final state.
+
+This is consistent with the framing diagnosis, but it is not a controlled proof: the fix, an extra config entry and a
+config-file touch all changed at once, and the agent reported that its first touch of `mcp.json` did not make Puku react
+in that turn; the tools were only visible a few minutes later. Whether the reload is delayed, or only happens on the
+next chat turn, was not isolated.
