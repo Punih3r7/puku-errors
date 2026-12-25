@@ -28,3 +28,9 @@
 - Self-reported, one agent, one project, one model, about 3 hours.
 - The category assignment is mine and rounded; a row could fit two categories.
 - Entries are not independently reproduced.
+
+## Chart
+
+![error profile](../screenshots/004-error-profile.png)
+
+Bars are my tally of the agent's own bug-log rows; the categories are my judgement, not Puku's.

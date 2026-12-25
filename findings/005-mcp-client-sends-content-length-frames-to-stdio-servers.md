@@ -5,7 +5,7 @@
 - **Puku version:** 1.110.29, extension `puku-mcp` 0.0.1
 
 ## What happened
-A stdio MCP server registered in `.puku/mcp.json` failed to connect. Puku's MCP log shows, twice:
+A stdio MCP server registered in `.puku/mcp.json` failed to connect. Puku's MCP log shows, three times (03:00, 03:04 and 03:10 in the log's local time):
 
 ```
 [WARN] [client] connect failed
@@ -42,6 +42,25 @@ printf '%s\n' "$B" | node mcp/server.mjs
 
 Result A: `{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05",...}}`
 Result B: `{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"invalid JSON: ..."}}` and nothing else.
+
+## Evidence (screenshots)
+
+Puku's own log, unedited:
+
+![puku-mcp log](../screenshots/005-puku-mcp-log.png)
+
+Re-run on the pre-fix server (commit 3fb61d9 of Punih3r7/raft) with stdin held open. The only output in the first 5 s is the
+parse error; the `initialize` result arrives only after stdin is closed, which a live editor never does, so the client's
+timeout fires first. This timing check is new and is more precise than the repro above (which only showed the parse error).
+The same request against the fixed server is answered immediately in the same framing.
+
+![before and after](../screenshots/005-repro-before-after.png)
+
+The agent's own report of the later session that ran through the fixed server (cropped to the chat panel):
+
+![agent report](../screenshots/005-agent-reports-mcp-session-result.png)
+
+The first two images are my rendering of captured text, not window screenshots; the third is a real window capture.
 
 ## Why it matters
 - Servers that follow newline-delimited stdio framing may be unable to connect from Puku, with only a timeout message in the log.
