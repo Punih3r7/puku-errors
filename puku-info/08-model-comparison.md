@@ -16,7 +16,7 @@ the usage in this build. It does **not** compare answer quality. I did not run a
 | Compaction budget in stats | 210,000 | 210,000 | not measured | not measured |
 | Vision (images) | **Yes, forced on in code** | from the server catalog | from the server catalog | from the server catalog |
 | Used in this build | **675 requests** (7% weekly) | 6 requests | 0 | 0 |
-| Used for | almost all the work | the first prompt, a trivial test | nothing | nothing |
+| Used for | almost all the work | a few early requests (6 in total) | nothing | nothing |
 
 Sources: limits and usage from Settings → Plan & Usage ([document 7](07-usage-and-plan.md)); tiers, ids, order and the vision override from
 `pukuModelRouting.ts` in the extension code; windows from the stored chat stats ([document 2](02-models-context-and-limits.md)).
@@ -39,8 +39,8 @@ Sources: limits and usage from Settings → Plan & Usage ([document 7](07-usage-
 ## How the build used them
 - One model did almost everything: **36 of the 36 problems** the agent logged were on Opus 4.8, so the bug log **cannot compare error rates across models**.
 - The long build chat on Opus reached **181,307 tokens (60%) and was compacted twice**, and still finished its work.
-- Cost in requests: 675 Opus requests for the whole build. Running the same build entirely on a "Fast" model would use that model's smaller
-  allowance (10,000 monthly) the same way, so the build would still have fit.
+- Cost in requests: 675 Opus requests for the whole build. That is below the monthly allowance of every model, but I cannot say how many requests
+  the same build would take on a "Fast" model, because a weaker model may need more attempts. I did not test it.
 
 ## What this cannot tell you
 - **Which model gives better answers.** No benchmark was run, and the logged problems are all on one model.
