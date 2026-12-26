@@ -62,6 +62,19 @@ The agent's own report of the later session that ran through the fixed server (c
 
 The first two images are my rendering of captured text, not window screenshots; the third is a real window capture.
 
+## The failure in four steps, each with its own proof
+Plain-language version of what happens, with the evidence for every step:
+
+![four-step proof](../screenshots/003-four-step-proof.png)
+
+1. **The server waits for a line that ends with Enter.** The official SDK reads up to the first `\n` (`indexOf("\n")` in `shared/stdio.js`);
+   the MCP spec says messages are delimited by newlines.
+2. **Puku sends `Content-Length`, a blank line and the message, with no Enter.** Captured byte for byte by the shim; the message ends at `}}}`.
+3. **The server never sees the Enter, so it waits.** Live test: the full JSON message without `\n` gets no reply in 4 s; sending only `\n`
+   gets the reply at once. The missing newline is the only thing the server was waiting for.
+4. **Puku gives up and logs `MCP RPC timeout: initialize`.** `request()` has a 30 s timeout and Puku tries `initialize` for two protocol
+   versions, so the failure shows about 60 s after start (measured: 59.9 s).
+
 ## Why it matters
 - Servers that follow newline-delimited stdio framing may be unable to connect from Puku, with only a timeout message in the log.
 - The editor shows no clear error to the user; the symptom is that the tools silently do not appear.
