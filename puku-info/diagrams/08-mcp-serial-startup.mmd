@@ -1,11 +1,11 @@
 gantt
-  title Servers are started one after another (measured, 2026-12-26)
+  title Servers start one after another (times measured in puku-mcp.log; short bars are symbolic)
   dateFormat HH:mm:ss
   axisFormat %H:%M:%S
-  section First config
-  ctrl-passthrough hangs 60 s :crit, 14:14:14, 60s
-  ctrl-converted connects     :done, 14:15:14, 6s
-  section Second config
-  python-sdk-v2 hangs 60 s    :crit, 14:25:00, 60s
-  go-sdk exits at once        :crit, 14:26:00, 1s
-  csharp-sdk hangs 60 s       :crit, 14:26:01, 60s
+  section Test 1, same server twice
+  passthrough waits 60 s then fails :crit, 14:14:14, 60s
+  converted starts 0.14 s later, connects :done, 14:15:14, 3s
+  section Test 2, three servers
+  python-sdk-v2 waits 60 s then fails :crit, 14:25:00, 60s
+  go-sdk exits at once :crit, 14:26:00, 2s
+  csharp-sdk waits 60 s then fails :crit, 14:26:01, 60s
