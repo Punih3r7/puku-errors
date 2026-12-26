@@ -12,7 +12,7 @@ that path. Findings are in [../findings](../README.md).
 | 4 | A command that does not exist is reported as a 60 s timeout, not "command not found" | **Verified** | [finding 008](../findings/008-missing-command-reported-as-timeout.md) |
 | 5 | A URL server with no `Authorization` header is **not tried**. It is marked "Needs authentication" with no network call and no log line | **Verified** with one test entry (no log line in 5 minutes) and **Source** (`autostartAll`) | [doc 4](04-mcp-how-it-connects.md) |
 | 6 | A failed server is not retried on a timer. It is tried again only on the next reload (a change to an MCP config file) or a manual Start | **Source** (`autostartAll` restarts `stopped` and `error` servers) | [doc 4](04-mcp-how-it-connects.md) |
-| 7 | Successful connections are not logged, only failures | **Verified** (no success line for working servers) | [doc 6](06-where-things-live.md) |
+| 7 | Successful connections are not logged, only failures. The code logs "connected" and "reload" lines only when verbose mode is on (`PUKU_MCP_VERBOSE=1`) | No success line seen in the log (**observed**); the verbose switch is **source** only, I did not restart Puku to try it | [doc 6](06-where-things-live.md) |
 | 8 | Servers from `.puku/mcp.json` and `~/.puku/mcp.json` were started with no approval step that I saw | **Observed**. I searched `puku-mcp/src` for trust, approve and consent logic and found none, but I did not check the workbench layer. **Not a confirmed vulnerability.** If a repository can make Puku launch commands the moment you open it, that matters, so it is worth checking before relying on it | open question |
 
 ## Logs
