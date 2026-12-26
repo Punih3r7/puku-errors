@@ -96,6 +96,33 @@ Notes on the test: the Python SDK first installed as v2, where `FastMCP` was ren
 so I pinned `mcp<2` (1.30.0). Python SDK v2 itself was not tested. Servers ran from throwaway folders, with the temporary
 `~/.puku/mcp.json` removed after each test.
 
+## Strongest evidence: the exact bytes, and a controlled A/B in Puku
+Two things were still indirect: the bytes Puku sends (I had only read the source), and whether framing is the *cause*
+(earlier, my fix changed several things at once). A 20-line shim settles both. It sits between Puku and the same official
+TypeScript SDK server, appends everything Puku writes to a file, and runs in one of two modes:
+
+- **A, pass-through:** forwards the bytes unchanged.
+- **B, converted:** turns each `Content-Length` frame into one newline-terminated JSON line, and changes nothing else.
+
+Both were registered in Puku at the same time (temporary `~/.puku/mcp.json`, removed afterwards).
+
+![controlled A/B test](../screenshots/003-controlled-ab-test.png)
+
+Results:
+1. **The wire format is confirmed byte for byte.** Puku writes `Content-Length: 157\r\n\r\n{"jsonrpc":"2.0","id":1,"method":"initialize",...}`
+   with no newline after the body. It first offers `protocolVersion` 2025-03-26 and then sends a second `initialize` with
+   2024-11-05, both framed the same way.
+2. **A fails, B works.** Pass-through: `MCP RPC timeout: initialize` in Puku's log. Converted: no failure logged, and Puku went on
+   to send `notifications/initialized`, `tools/list` and `resources/list`, which it only does after a valid `initialize` reply.
+3. **Only the framing differed** between A and B (same server, same config shape, same time), so framing is the cause.
+
+Caveats: Puku logs failures only, not successful connections, so "B connected" is inferred from the follow-up requests it sent,
+not from a log line saying "connected". I did not open Puku's tool list for B.
+
+## Suggested fix
+Write each outgoing stdio message as one line of JSON ending in `\n`, as the spec requires. The reader side already accepts both
+styles, so only `encodeFrame` and its use in `client.ts` need to change (or add a per-server option).
+
 ## Not yet checked
 - Go and Rust servers, and Python SDK v2.
 - Whether any real server works in Puku today (I found none that does).
