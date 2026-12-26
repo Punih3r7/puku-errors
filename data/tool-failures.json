@@ -1,0 +1,135 @@
+[
+ {
+  "time_utc": "2026-12-24 15:59:06",
+  "ms": 47,
+  "tool": "apply_patch",
+  "error": "invalid_arguments",
+  "message_as_logged": "apply_patch: could not find context in file (looking for 3 line(s) starting with \\\"      case 'appendEntriesReply':\\\"). No edit applied. ⏎ One range in the patch pr"
+ },
+ {
+  "time_utc": "2026-12-24 15:59:12",
+  "ms": 6,
+  "tool": "multi_replace_string",
+  "error": "invalid_arguments",
+  "message_as_logged": "Multi-replace: applied 0 of 4. Preflight failed; no files changed. Error: Block 3 (file://~/testing/Poridhi/project/engine/src/node.ts): oldString "
+ },
+ {
+  "time_utc": "2026-12-24 16:03:22",
+  "ms": 5,
+  "tool": "apply_patch",
+  "error": "invalid_arguments",
+  "message_as_logged": "The patch context matches more than once. Include surrounding lines to identify the intended hunk."
+ },
+ {
+  "time_utc": "2026-12-24 16:08:26",
+  "ms": 5,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/engine/test/probe.test.ts. No write was performed. Read it and use an edit tool. Use ove"
+ },
+ {
+  "time_utc": "2026-12-24 16:22:09",
+  "ms": 2,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/engine/src/debug-seed.ts. No write was performed. Read it and use an edit tool. Use over"
+ },
+ {
+  "time_utc": "2026-12-24 17:22:30",
+  "ms": 4,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/engine/test/hunt.test.ts. No write was performed. Read it and use an edit tool. Use over"
+ },
+ {
+  "time_utc": "2026-12-24 17:29:55",
+  "ms": 2,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/engine/src/cluster.ts. No write was performed. Read it and use an edit tool. Use overwri"
+ },
+ {
+  "time_utc": "2026-12-24 17:39:06",
+  "ms": 3,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/ui/src/Controls.tsx. No write was performed. Read it and use an edit tool. Use overwrite"
+ },
+ {
+  "time_utc": "2026-12-24 17:39:19",
+  "ms": 2,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/ui/src/App.tsx. No write was performed. Read it and use an edit tool. Use overwrite: tru"
+ },
+ {
+  "time_utc": "2026-12-24 17:43:21",
+  "ms": 2,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/ui/src/useCluster.ts. No write was performed. Read it and use an edit tool. Use overwrit"
+ },
+ {
+  "time_utc": "2026-12-24 17:43:36",
+  "ms": 2,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/ui/src/Controls.tsx. No write was performed. Read it and use an edit tool. Use overwrite"
+ },
+ {
+  "time_utc": "2026-12-24 17:47:37",
+  "ms": 2,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/mcp/loader.mjs. No write was performed. Read it and use an edit tool. Use overwrite: tru"
+ },
+ {
+  "time_utc": "2026-12-24 17:47:44",
+  "ms": 9,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/mcp/package.json. No write was performed. Read it and use an edit tool. Use overwrite: t"
+ },
+ {
+  "time_utc": "2026-12-24 18:22:39",
+  "ms": 80,
+  "tool": "create_file",
+  "error": "file_exists",
+  "message_as_logged": "A different file already exists: ~/testing/Poridhi/project/ui/src/useCluster.ts. No write was performed. Read it and use an edit tool. Use overwrit"
+ },
+ {
+  "time_utc": "2026-12-24 21:12:13",
+  "ms": 11,
+  "tool": "apply_patch",
+  "error": "invalid_arguments",
+  "message_as_logged": "apply_patch: could not find context in file (looking for 2 line(s) starting with \\\"/** Starts reading requests from stdin, in whichever framing they arrive. */\\\")"
+ },
+ {
+  "time_utc": "2026-12-25 22:33:46",
+  "ms": 2,
+  "tool": "create_file",
+  "error": "permission_denied",
+  "message_as_logged": "Path \\\"/tmp/pw-smoke.mjs\\\" is outside the active workspace (~/testing/Poridhi/project). Use a path inside this project. Do not retry this path throug"
+ },
+ {
+  "time_utc": "2026-12-25 22:42:51",
+  "ms": 19,
+  "tool": "replace_string",
+  "error": "invalid_arguments",
+  "message_as_logged": "oldString not found in ~/testing/Poridhi/project/.verify/cdp.mjs. No edit applied. Re-read this file before preparing a new replacement. ⏎ Did you me"
+ },
+ {
+  "time_utc": "2026-12-25 22:46:21",
+  "ms": 5,
+  "tool": "multi_replace_string",
+  "error": "invalid_arguments",
+  "message_as_logged": "Multi-replace: applied 0 of 4. Preflight failed; no files changed. Error: Block 2 (file://~/testing/Poridhi/project/ui/src/useCluster.ts): oldStrin"
+ },
+ {
+  "time_utc": "2026-12-25 22:48:20",
+  "ms": 23,
+  "tool": "multi_replace_string",
+  "error": "invalid_arguments",
+  "message_as_logged": "Multi-replace: applied 0 of 4. Preflight failed; no files changed. Error: Block 1 (file://~/testing/Poridhi/project/README.md): oldString not found"
+ }
+]
