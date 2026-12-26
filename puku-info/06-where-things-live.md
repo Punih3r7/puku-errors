@@ -39,3 +39,7 @@ tail -f "$(ls -td ~/.config/Puku/logs/*/ | head -1)window1/puku-mcp.log"
 # every failed tool call in all logs
 grep -rIh "\[tool\] end FAIL" ~/.config/Puku/logs | head
 ```
+
+## Settings screens [observed]
+Gear icon at the bottom left of the agents window. Pages: General, Appearance, **Plan & Usage**, **Agents** (run mode, allowlist), **Models**,
+Source Control, Browser & Network, and a link to the Docs.

@@ -27,6 +27,12 @@ Across 19 failures in the logs, every one was a refusal that changed nothing: "N
 changed", "No write was performed", "outside the active workspace". `multi_replace_string` is all or nothing: one bad block cancels
 all of them. Details in [finding 004](../findings/004-tool-failure-census-from-puku-logs.md).
 
+## Approvals [observed]
+Settings → **Agents** has an "Execution and Approvals" section: a **Run Mode** ("Choose how Agents run tools like command execution and file
+writes") and a **Command Allowlist** ("Commands that are allowlisted will run automatically"). On this machine Run Mode showed **Run Everything** and the
+allowlist was empty. That explains why a long unattended build never stopped for a permission prompt. The same page has a "New Messages" option
+(Queue or another behaviour) for messages sent while the agent is working. I did not try the other Run Mode values.
+
 ## Skills [observed]
 Skills are packaged instructions the agent can load. Installed in `~/.puku/skills-puku/`:
 `browser`, `canvas`, `create-rule`, `create-skill`, `migrate-to-skills`, `onboard`, `review`, `split-to-prs`.

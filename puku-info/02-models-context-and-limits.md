@@ -6,7 +6,7 @@
 2. **Per account: quotas.** How many requests and tokens your plan lets you use in a time window.
 
 ## Models
-- The picker listed `Opus 4.8 Auto` and `Puku-ai 2.8 Auto`. [observed]
+- Settings → Models lists four models: **Puku-ai 2.8, Puku-ai 2.7, Opus 4.8 and DeepSeek-Flash**. The picker showed `Opus 4.8 Auto` and `Puku-ai 2.8 Auto`. [observed] That page only toggles which models appear in the picker; it shows no context windows.
 - The editor asks the server which models your account may use. On a signed-in paid account the log said 4 allowed models and 3
   usage buckets; signed out, 0 and 0. [observed] `[puku subscription] Loaded plan=... models=4 buckets=3`
 - Each model carries its own limits from the server (`capabilities.limits`: max prompt tokens, max output tokens, context window).
@@ -61,7 +61,7 @@ Each can carry three windows: **five-hour, weekly and monthly**, with a limit, a
 
 Diagram source: [03-quota-model.mmd](diagrams/03-quota-model.mmd)
 
-I do not publish my own usage numbers here. The real limits for each plan come from the server and are not stored in the editor.
+The real limits come from the server and are not stored in the editor. The numbers for one plan, read from the Settings screen, are in [document 7](07-usage-and-plan.md).
 
 ## Practical notes from a long unattended run
 - Each queued prompt was started in a **new chat**, so no conversation ever grew toward the compaction limits. [observed]
