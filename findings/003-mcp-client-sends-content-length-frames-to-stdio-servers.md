@@ -80,11 +80,25 @@ To rule out a quirk of our own server, I wrote a minimal server with the officia
 
 The MCP specification (2024-11-05 and 2025-06-18, stdio transport) says: "Messages are delimited by newlines, and MUST NOT
 contain embedded newlines." Puku's client has no framing option (`connectStdio` always uses `encodeFrame`), so any
-spec-following stdio server should fail the same way. Only the TypeScript SDK was tested; I did not test servers built with
-other SDKs, so "any" is an inference from the spec and the SDK result, not a measurement.
+spec-following stdio server should fail the same way. TypeScript and Python servers were tested (below); other languages were not.
+
+## Tested on more servers (three implementations, two languages)
+Same two tests as above for each server: a direct call with both framings, then registering it in Puku and reading `puku-mcp.log`.
+
+![four servers](../screenshots/003-four-servers-test.png)
+
+| Server | Direct: newline | Direct: Content-Length | In Puku |
+|---|---|---|---|
+| Official Python SDK, `mcp` 1.30.0 (one `ping` tool) | result in 0.8 s | no result; the server sends two "Internal Server Error" notifications | `MCP RPC timeout: initialize` |
+| `@modelcontextprotocol/server-filesystem` 2.6.0 (a widely used server) | result in 0.4 s | no result | `MCP RPC timeout: initialize` |
+
+Notes on the test: the Python SDK first installed as v2, where `FastMCP` was renamed and my test server crashed on import,
+so I pinned `mcp<2` (1.30.0). Python SDK v2 itself was not tested. Servers ran from throwaway folders, with the temporary
+`~/.puku/mcp.json` removed after each test.
 
 ## Not yet checked
-- Servers built with other SDKs (Python, Go, Rust).
+- Go and Rust servers, and Python SDK v2.
+- Whether any real server works in Puku today (I found none that does).
 - Whether Puku's Marketplace or proxy path (`proxyClient.ts`) behaves differently from the stdio path in `client.ts`.
 - Whether a newer Puku version already changed this.
 
