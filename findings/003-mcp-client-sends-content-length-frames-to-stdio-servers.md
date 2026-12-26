@@ -1,6 +1,6 @@
 # 003 — Puku's MCP client sends Content-Length frames; a newline-delimited stdio server times out on initialize
 
-- **Status:** reproduced by hand against one server (ours) and confirmed in Puku's bundled source; not yet tried against a third-party server
+- **Status:** confirmed three ways: Puku's bundled source, a hand repro against our server, and an end-to-end run against the official MCP SDK server (section "Confirmed with the official SDK server")
 - **Severity:** wrong-output / blocker for affected servers (the server never connects, tools never appear)
 - **Puku version:** 1.110.29, extension `puku-mcp` 0.0.1
 
@@ -66,9 +66,27 @@ The first two images are my rendering of captured text, not window screenshots; 
 - Servers that follow newline-delimited stdio framing may be unable to connect from Puku, with only a timeout message in the log.
 - The editor shows no clear error to the user; the symptom is that the tools silently do not appear.
 
+## Confirmed with the official SDK server
+To rule out a quirk of our own server, I wrote a minimal server with the official `@modelcontextprotocol/sdk` (v1.12.0, one
+`ping` tool, no framing code of ours) and tested it two ways.
+
+1. **Directly, stdin held open:** a newline-delimited `initialize` gets a result in 0.2 s. A Puku-style Content-Length frame
+   gets no output at all, not even after stdin closes.
+2. **In Puku:** registered in `~/.puku/mcp.json` (temporary file, removed afterwards). Puku's log then showed
+   `[WARN] [client] connect failed` for that server with `MCP RPC timeout: initialize`, the same message as for our server.
+   Puku picked up the file after a delay (it was not instant), which matches the delayed reload noted in the follow-up.
+
+![official SDK server test](../screenshots/003-official-sdk-server-test.png)
+
+The MCP specification (2024-11-05 and 2025-06-18, stdio transport) says: "Messages are delimited by newlines, and MUST NOT
+contain embedded newlines." Puku's client has no framing option (`connectStdio` always uses `encodeFrame`), so any
+spec-following stdio server should fail the same way. Only the TypeScript SDK was tested; I did not test servers built with
+other SDKs, so "any" is an inference from the spec and the SDK result, not a measurement.
+
 ## Not yet checked
-- Whether a widely used third-party stdio server (for example one built on the official SDK) also times out. I only tested our own server.
-- Whether Puku has a setting or server option that switches the framing.
+- Servers built with other SDKs (Python, Go, Rust).
+- Whether Puku's Marketplace or proxy path (`proxyClient.ts`) behaves differently from the stdio path in `client.ts`.
+- Whether a newer Puku version already changed this.
 
 ## Workaround
 Make the server accept both framings and reply in the framing of each request. A fix is queued in the project (prompt 23).
