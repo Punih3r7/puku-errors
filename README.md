@@ -8,6 +8,8 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 
 ## Audit summary (cross-checked against logs, source and data)
 
+![summary](screenshots/00-summary.png)
+
 | # | Claim | How it was checked | Confidence |
 |---|---|---|---|
 | 001 | One "No active subscription" then success | Only a chat screenshot seen earlier; **no log trace** | Low: anecdote |
