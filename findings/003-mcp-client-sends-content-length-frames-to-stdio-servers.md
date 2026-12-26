@@ -4,6 +4,8 @@
 - **Severity:** wrong-output / blocker for affected servers (the server never connects, tools never appear)
 - **Puku version:** 1.110.29, extension `puku-mcp` 0.0.1
 
+![summary card](../screenshots/003-share-card.png)
+
 ## What happened
 A stdio MCP server registered in `.puku/mcp.json` failed to connect. Puku's MCP log shows, three times (03:00, 03:04 and 03:10 in the log's local time):
 
