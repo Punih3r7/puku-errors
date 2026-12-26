@@ -6,6 +6,8 @@ Each finding is one file in `findings/` named `NNN-short-title.md` with: what wa
 
 Scope: reliability and behavior of the editor on the author's own machine. No attacks on third-party systems. Anything security-relevant is reported privately to the maintainers first.
 
+**New: [puku-info/](puku-info/README.md)** — everything about Puku Editor 1.110.29 (parts, context window, limits, tools) and a plain-language guide to how MCP connects and why it fails, with 9 diagrams.
+
 ## Audit summary (cross-checked against logs, source and data)
 
 ![summary](screenshots/00-summary.png)
@@ -18,8 +20,10 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 004 | 19 tool failures, all safe refusals | Counted from Puku's logs, de-duplicated by call id, data file included | High (count); no failure rate possible |
 | 005 | Harmless startup `[error]` noise | Counted from logs; cause of the 400 unknown | Medium: low impact |
 | 006 | A server that exits during connect is reported as a TypeError | Reproduced with `node -e "process.exit(3)"`; mechanism read from `client.ts` | High (reproduced); low-medium impact |
+| 007 | Servers start one at a time; a hanging one delays the rest by about 60 s | Two timed tests plus the `autostartAll` source | High (measured) |
+| 008 | A missing command is reported as a 60 s timeout | One repro; mechanism inferred from the source | Medium-high |
 
-None of these is a security vulnerability. 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
+None of these is a confirmed security vulnerability. (One open question, whether Puku asks before launching commands from a project's `.puku/mcp.json`, is in [puku-info/05](puku-info/05-limitations-and-gotchas.md), row 8.) 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
 
 ## Index
 
@@ -32,5 +36,7 @@ None of these is a security vulnerability. 003 is the only one with a plausible 
 | 004 | Census of all 19 tool failures | [data/tool-failures.json](data/tool-failures.json), chart |
 | 005 | Startup and background error noise | log lines |
 | 006 | Server exit reported as a TypeError | repro, source, screenshot |
+| 007 | MCP servers start one at a time (60 s head-of-line delay) | timestamps, source, screenshot |
+| 008 | Missing command reported as a 60 s timeout | repro, screenshot |
 
 Raw data lives in `data/`, images in `screenshots/`. Images that are renderings of captured text, not window captures, say so in the finding.
