@@ -1,4 +1,4 @@
-# 007 — Recurring error lines at startup and in the background (noise, not failures)
+# 005 — Recurring error lines at startup and in the background (noise, not failures)
 
 - **Status:** observed in Puku's logs on the author's machine; cause of the 400 not identified
 - **Severity:** cosmetic / log noise. Included so nobody mistakes them for real failures
@@ -13,7 +13,7 @@
 
 ## Why it matters
 - An unattended run is monitored by tailing logs; always-on `[error]` lines that are harmless train people to ignore the real ones
-  (compare finding 006, where the real failures are the quiet `[tool] end FAIL` lines).
+  (compare finding 004, where the real failures are the quiet `[tool] end FAIL` lines).
 - The 400 is the only one that could be a real defect (a request sent without credentials). I could not tell which feature sent
   it, and the build kept working, so I do not call it a bug.
 

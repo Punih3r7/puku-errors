@@ -1,4 +1,4 @@
-# 006 — Census of every tool failure in Puku's logs: 19, all of them harmless refusals
+# 004 — Census of every tool failure in Puku's logs: 19, all of them harmless refusals
 
 - **Status:** measured from Puku's own logs on the author's machine (not self-reported by the agent)
 - **Severity:** low. Worth knowing because the safe-failure behaviour is what makes unattended runs viable
@@ -9,7 +9,7 @@
 `~/.config/Puku/logs/*/window1/` contains `[tool] end FAIL (Nms)` records from `puku-agent-exec`. The same failure is written
 to several log files, so I de-duplicated by `toolCallId`: 19 unique failures between 2026-12-24 15:59 and 2026-12-25 22:48 UTC (a 31-hour window of wall-clock time; the agent was not working the whole time).
 
-![census](../screenshots/006-tool-failure-census.png)
+![census](../screenshots/004-tool-failure-census.png)
 
 | Tool | Error code | Count |
 |---|---|---|

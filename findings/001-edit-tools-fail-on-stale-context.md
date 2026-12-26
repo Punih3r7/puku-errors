@@ -1,4 +1,4 @@
-# 003 — apply_patch and multi_replace_string_in_file failed on stale context
+# 001 — apply_patch and multi_replace_string_in_file failed on stale context
 
 - **Status:** first self-reported by the agent; now confirmed from Puku's own logs (exact text below). Cause (stale view vs agent mistake) still not isolated
 - **Severity:** annoying (cost an extra retry, ~3k tokens by the agent's own estimate)
@@ -33,8 +33,8 @@ The agent's report matches the log. At 15:59:06 UTC on 2026-12-24 `apply_patch` 
 No edit applied"), and six seconds later `multi_replace_string` failed ("applied 0 of 4. Preflight failed; no files changed").
 Both messages say nothing was written, so the files were not corrupted.
 
-![exact log text](../screenshots/003-apply-patch-error-text.png)
+![exact log text](../screenshots/001-apply-patch-error-text.png)
 
 What the log does NOT show: whether the agent's view of the file was stale or it simply quoted the wrong lines. The same
-failure shape recurred later (see finding 006 and `data/tool-failures.json`), 8 edit-tool failures in total.
+failure shape recurred later (see finding 004 and `data/tool-failures.json`), 8 edit-tool failures in total.
 Rendered from the real renderer log; home path replaced by ~.

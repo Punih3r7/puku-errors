@@ -1,4 +1,4 @@
-# 004 — Error profile of one agent over a ~3-hour unattended build
+# 002 — Error profile of one agent over a ~3-hour unattended build
 
 - **Status:** summary of the agent's own log; entries not individually audited or reproduced
 - **Puku version:** 1.110.29 (agent-style chat UI)
@@ -16,7 +16,7 @@
 | Wrong assumptions about the environment or APIs | 16, 17, 19 | 3 | Assumed Node 24 strips TypeScript at runtime; directory import in `node --test`; mutated a deep copy returned by an accessor. |
 | Inaccurate or overstated claims | 14, 20 | 2 | UI copy described an interaction that did not exist; a run was called "small" and quoted a duration before timing it (it took 12 minutes). |
 | Design gaps | 11, 15 | 2 | One planted bug was never triggered by random chaos (0 of 500 seeds); a button was disabled in the one state where it would exercise the failure path. |
-| Editor tool failure | 3 | 1 | See finding 003. |
+| Editor tool failure | 3 | 1 | See finding 001. |
 
 ## What stood out
 - Nearly all problems were the model's mistakes, caught by tests, not by the editor's tools failing. Only one row is an editor-tool failure.
@@ -31,6 +31,6 @@
 
 ## Chart
 
-![error profile](../screenshots/004-error-profile.png)
+![error profile](../screenshots/002-error-profile.png)
 
 Bars are my tally of the agent's own bug-log rows; the categories are my judgement, not Puku's.

@@ -1,4 +1,4 @@
-# 005 — Puku's MCP client sends Content-Length frames; a newline-delimited stdio server times out on initialize
+# 003 — Puku's MCP client sends Content-Length frames; a newline-delimited stdio server times out on initialize
 
 - **Status:** reproduced by hand against one server (ours) and confirmed in Puku's bundled source; not yet tried against a third-party server
 - **Severity:** wrong-output / blocker for affected servers (the server never connects, tools never appear)
@@ -47,18 +47,18 @@ Result B: `{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"invalid 
 
 Puku's own log, unedited:
 
-![puku-mcp log](../screenshots/005-puku-mcp-log.png)
+![puku-mcp log](../screenshots/003-puku-mcp-log.png)
 
 Re-run on the pre-fix server (commit 3fb61d9 of Punih3r7/raft) with stdin held open. The only output in the first 5 s is the
 parse error; the `initialize` result arrives only after stdin is closed, which a live editor never does, so the client's
 timeout fires first. This timing check is new and is more precise than the repro above (which only showed the parse error).
 The same request against the fixed server is answered immediately in the same framing.
 
-![before and after](../screenshots/005-repro-before-after.png)
+![before and after](../screenshots/003-repro-before-after.png)
 
 The agent's own report of the later session that ran through the fixed server (cropped to the chat panel):
 
-![agent report](../screenshots/005-agent-reports-mcp-session-result.png)
+![agent report](../screenshots/003-agent-reports-mcp-session-result.png)
 
 The first two images are my rendering of captured text, not window screenshots; the third is a real window capture.
 
