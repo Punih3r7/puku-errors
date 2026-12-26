@@ -22,6 +22,7 @@ Anything I could not find says so. Numbers can change in another version, so che
 | 5 | [Limitations and gotchas](05-limitations-and-gotchas.md) | everything that bit me, with evidence level |
 | 6 | [Where things live](06-where-things-live.md) | install folder, logs, config files |
 | 7 | [**Usage and plan limits**](07-usage-and-plan.md) | the limits per model and what this build used |
+| 8 | [**Model comparison**](08-model-comparison.md) | the four models side by side, with what is and is not known |
 | D | [**Diagrams**](diagrams/README.md) | all diagrams in one place, each with a link to where it is used |
 
 The bugs behind the gotchas are written up in [../findings](../README.md).

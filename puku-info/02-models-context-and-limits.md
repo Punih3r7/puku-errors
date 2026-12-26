@@ -11,7 +11,10 @@
   usage buckets; signed out, 0 and 0. [observed] `[puku subscription] Loaded plan=... models=4 buckets=3`
 - Each model carries its own limits from the server (`capabilities.limits`: max prompt tokens, max output tokens, context window).
   If the server leaves them out, the editor falls back to **8,192 prompt tokens and 4,096 output tokens**. [source]
-- I could **not** see the limits the server sends for Opus 4.8 or Puku-ai 2.8. The numbers below are the editor's own constants.
+- The limits the server sends are not logged. What I could read is the **stored chat statistics** (next section) and the editor's own constants.
+- A second code path (the `PukuAILanguageModelProvider`) builds each model's info from the catalog call `/api/v3/show`: context window from
+  `<architecture>.context_length`, **default 128,000** if missing; output **8,192**; tool support and vision from the catalog. [source]
+  Opus 4.8 is forced to `vision: true` in code. I could not tell which path serves which model.
 
 ## The context window numbers in the editor
 From `contextLimits.ts` inside the editor. [source] The code comment calls the 300K one the "catalog fast model" setting.
@@ -34,7 +37,22 @@ From `contextLimits.ts` inside the editor. [source] The code comment calls the 3
 
 Diagram source: [02-context-window-budget.mmd](diagrams/02-context-window-budget.mmd)
 
-## What happens as a chat grows [source for the constants and the manager names, [inferred] for the exact flow]
+## What the stored chat statistics show [observed]
+Puku keeps a small stats record per chat (in its local `state.vscdb`, key `puku-chat/context-stats/...`). I read the 3 that exist.
+No message text is involved, only numbers:
+
+| Model | Context window | Input tokens | Share used | Compactions so far | Budget `start` / `apply` / `block` | Measured (UTC) |
+|---|---|---|---|---|---|---|
+| Opus 4.8 | 300,000 | 19,420 | 6.5% | 0 | 210,000 / 210,000 / 210,000 | 12-24 10:45 |
+| Puku-ai 2.8 | 300,000 | 19,847 | 6.6% | 0 | 210,000 / 210,000 / 210,000 | 12-24 15:30 |
+| Opus 4.8 (the long build chat) | 300,000 | **181,307** | **60.4%** | **2** | 210,000 / 210,000 / 210,000 | 12-26 15:02 |
+
+- Both models showed the **same 300,000 window**. These records say the compaction budget is **210,000 tokens (70%)**, not the 240,000 in the
+  extension's constants below. Two different components define thresholds; I do not know which one acts first.
+- The long build chat reached 181,307 tokens and had been **compacted twice**, so compaction really runs and the chat kept working.
+- There is no stats record for Puku-ai 2.7 or DeepSeek-Flash, so I have no measured window for them.
+
+## The editor's own constants (a different component) [source for the constants and the manager names, [inferred] for the exact flow]
 1. **Mid-loop trim.** In a long agent run, once the prompt passes about 90,000 tokens or 15 tool rounds, old content is trimmed.
 2. **Micro-compact.** Old tool results are shortened after a 30-minute gap, keeping the 5 most recent.
 3. **Warning** at about 210,000 tokens.

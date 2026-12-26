@@ -29,6 +29,10 @@ that path. Findings are in [../findings](../README.md).
 | 13 | The 300,000 window and the thresholds are the editor's constants; the server may use different limits per model | **Source** |
 | 14 | A new chat may start on the default model, not the one you picked last | **Observed** once |
 
+| 12a | Two components define compaction thresholds: 210,000 tokens in the stored chat stats, 240,000 in the extension's constants | **Observed** and **source** | [doc 2](02-models-context-and-limits.md) |
+| 12b | Only two of the four models have a measured context window (300,000 for Opus 4.8 and Puku-ai 2.8). Puku-ai 2.7 and DeepSeek-Flash are unknown | **Observed** | [doc 8](08-model-comparison.md) |
+| 12c | Usage is counted in requests per model and window; what counts as one request is not documented in the UI | **Observed** | [doc 7](07-usage-and-plan.md) |
+
 ## Agent behaviour (the model, not the editor)
 | # | Gotcha | Evidence |
 |---|---|---|
