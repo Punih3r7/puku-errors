@@ -1,6 +1,6 @@
 # 001 — "No active subscription" on one message, same message succeeds later
 
-- **Status:** observed once, not reproduced
+- **Status:** observed once, not reproduced, and **not corroborated by any log** (a search of `~/.config/Puku/logs` finds no "No active subscription" text). Treat as an unverified anecdote
 - **Severity:** annoying (blocks work with no explanation of quota)
 - **Puku version:** 1.110.29 (agent-style chat UI)
 - **Model:** Opus 4.8 Auto (selected in that chat)

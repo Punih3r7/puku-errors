@@ -7,7 +7,7 @@
 ## What is logged
 | Line | Where | Count | Notes |
 |---|---|---|---|
-| `PukuLoginRequired` with a 3-frame stack trace | renderer log, first launch, 15:55:26 | 5 within 0.8 s | Before sign-in; expected, but logged as `[error]` with a stack trace and 5 repeats |
+| `PukuLoginRequired` with a 3-frame stack trace | renderer log, first launch, 15:55:26 | 5 within 0.8 s | First launch of the editor. The log does not show a sign-in event, so "before sign-in" is my inference. Logged as `[error]` with a stack trace, 5 repeats in 0.8 s |
 | `Missing 'tunnelApplicationConfig' or 'tunnelApplicationName' in product.json. Remote tunneling is not available.` | remoteTunnelService.log | 3 (one per launch that logged it) | A feature that this build does not ship, reported as an error on each start |
 | `Request Failed: 400 bad request: missing required Authorization header` | renderer log | 3 (23:31, 23:54, 00:31 local) | After sign-in was working (`[PukuTokenManager] Initialized` at 21:29). Which request lacked the header is not logged |
 
