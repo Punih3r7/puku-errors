@@ -1,0 +1,10 @@
+flowchart TB
+  s([Server missing or red in Puku]) --> q1{Log says<br/>connect failed?}
+  q1 -->|no| a0[Check the config file path and JSON.<br/>Look for the reload line in puku-mcp.log]
+  q1 -->|yes| q2{What is the message?}
+  q2 -->|MCP RPC timeout: initialize| a1[Server is running but did not answer.<br/>Most common cause: message format.<br/>Puku sends Content-Length frames,<br/>spec servers wait for a newline.<br/>See finding 003]
+  q2 -->|Cannot read properties of undefined| a2[Server exited during connect.<br/>Run its command by hand and read the error.<br/>See finding 006]
+  q2 -->|MCP process exited N| a3[Server crashed.<br/>Run its command by hand]
+  q2 -->|spawn ... ENOENT| a4[Command not found.<br/>Use a full path or fix PATH]
+  q2 -->|401 or needs auth| a5[Sign in or paste a valid token]
+  q2 -->|MCP HTTP 4xx or 5xx| a6[URL or server problem.<br/>Open the URL outside Puku]

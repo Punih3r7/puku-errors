@@ -1,0 +1,15 @@
+flowchart TB
+  f1[Workspace file<br/>.puku/mcp.json] --> load[loadMcpServerDefs]
+  f2[User file<br/>~/.puku/mcp.json] --> load
+  load -->|same name: workspace wins| defs[List of server definitions]
+  watch[File watcher<br/>200 ms debounce] --> reload[Manager reload]
+  reload --> load
+  defs --> auto[autostartAll<br/>one server at a time]
+  auto --> kind{command or url?}
+  kind -->|command| stdio[Spawn process<br/>talk over stdin and stdout]
+  kind -->|url| http[HTTP POST to the URL]
+  stdio --> hs[Handshake]
+  http --> hs
+  hs -->|ok| tools[tools/list and resources/list]
+  tools --> ok([connected])
+  hs -->|fail| err([error: logged as connect failed])

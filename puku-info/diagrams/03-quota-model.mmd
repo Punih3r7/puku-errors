@@ -1,0 +1,11 @@
+flowchart TB
+  sub[Your subscription<br/>GET /puku/v1/subscription] --> plan[Plan name<br/>e.g. power, or none]
+  sub --> q[Quotas]
+  sub --> cm[Chat models]
+  q --> chat[chat]
+  q --> fim[fim: inline completions]
+  q --> nes[nes: next edit suggestions]
+  q --> emb[embedding]
+  chat --> w[Three windows each:<br/>five-hour, weekly, monthly]
+  cm --> allowed[allowed: list of model ids]
+  cm --> buckets[buckets: one quota per model]

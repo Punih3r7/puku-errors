@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant P as Puku (puku-mcp)
+  participant S as Spec-following server
+  P->>S: Content-Length: 157 CRLF CRLF {json}  (no newline)
+  Note over S: waits for a newline to end the line
+  Note over P: waits 30 s, retries once with another protocol version
+  Note over P: gives up after about 60 s
+  Note over P: log: MCP RPC timeout: initialize
+  P-->>S: with a newline added: {json} newline
+  S-->>P: reply at once

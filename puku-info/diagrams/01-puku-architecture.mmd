@@ -1,0 +1,13 @@
+flowchart TB
+  user([You]) --> win[Puku Editor window<br/>VS Code based, v1.110.29]
+  win --> chat[Agent chat and Browser pane]
+  win --> exthost[Extension host]
+  exthost --> pe[puku-editor<br/>43 LM tools, 72 commands, 126 settings]
+  exthost --> pae[puku-agent-exec<br/>read, edit, patch, shell]
+  exthost --> pmcp[puku-mcp<br/>MCP host]
+  exthost --> pbr[puku-browser-automation<br/>built-in browser tools]
+  exthost --> pret[puku-retrieval<br/>instant grep]
+  pe -->|HTTPS, Bearer token| api[(Puku server<br/>subscription, models, limits)]
+  api --> models[[Models: Opus 4.8 Auto, Puku-ai 2.8 Auto, ...]]
+  pmcp -->|spawns a command| stdio[Local MCP server<br/>stdio]
+  pmcp -->|HTTP request| http[Remote MCP server<br/>URL]

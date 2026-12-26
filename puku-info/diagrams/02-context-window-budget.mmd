@@ -1,0 +1,9 @@
+flowchart LR
+  A[Context window<br/>300,000 tokens] --> B[Minus 20,000<br/>reserved for summary]
+  B --> C[Effective window<br/>280,000]
+  C --> D[Minus 40,000<br/>auto-compact buffer]
+  D --> E[Auto-compact starts<br/>at 240,000]
+  A --> F[Warning at 70%<br/>210,000]
+  A --> G[Error level at 95%<br/>285,000]
+  A --> H[Mid-loop trim when prompt over<br/>90,000 or 15+ tool rounds]
+  A --> I[Max output per reply<br/>20,000]

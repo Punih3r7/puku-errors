@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant P as Puku
+  participant S as MCP server
+  P->>S: initialize (protocol 2025-03-26)
+  alt server answers
+    S-->>P: result
+    P->>S: notifications/initialized
+    P->>S: tools/list
+    S-->>P: tools
+    P->>S: resources/list
+    S-->>P: resources
+    Note over P,S: status = connected
+  else no answer for 30 s
+    P->>S: initialize (protocol 2024-11-05)
+    Note over P,S: another 30 s wait
+    Note over P: log: MCP RPC timeout: initialize<br/>status = error
+  end

@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> initializing
+  initializing --> connecting: autostart or Start
+  connecting --> connected: handshake ok
+  connecting --> needsAuth: 401 or token invalid
+  connecting --> error: timeout, crash, bad reply
+  connected --> stopped: server exits or Stop
+  error --> connecting: next reload or manual Start
+  stopped --> connecting: next reload or manual Start
+  needsAuth --> connecting: after you sign in
+  disabled --> connecting: you enable it
