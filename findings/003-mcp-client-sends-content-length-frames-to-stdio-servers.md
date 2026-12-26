@@ -82,19 +82,19 @@ The MCP specification (2024-11-05 and 2025-06-18, stdio transport) says: "Messag
 contain embedded newlines." Puku's client has no framing option (`connectStdio` always uses `encodeFrame`), so any
 spec-following stdio server should fail the same way. TypeScript and Python servers were tested (below); other languages were not.
 
-## Tested on more servers (three implementations, two languages)
-Same two tests as above for each server: a direct call with both framings, then registering it in Puku and reading `puku-mcp.log`.
+## Tested on seven servers across four languages
+Same two tests for each server: a direct call with both framings, then registering it in Puku and reading `puku-mcp.log`.
 
-![four servers](../screenshots/003-four-servers-test.png)
+![seven servers](../screenshots/003-seven-servers-test.png)
 
-| Server | Direct: newline | Direct: Content-Length | In Puku |
-|---|---|---|---|
-| Official Python SDK, `mcp` 1.30.0 (one `ping` tool) | result in 0.8 s | no result; the server sends two "Internal Server Error" notifications | `MCP RPC timeout: initialize` |
-| `@modelcontextprotocol/server-filesystem` 2.6.0 (a widely used server) | result in 0.4 s | no result | `MCP RPC timeout: initialize` |
-
-Notes on the test: the Python SDK first installed as v2, where `FastMCP` was renamed and my test server crashed on import,
-so I pinned `mcp<2` (1.30.0). Python SDK v2 itself was not tested. Servers ran from throwaway folders, with the temporary
-`~/.puku/mcp.json` removed after each test.
+- All seven answer a newline-delimited `initialize` in 0.0 to 1.2 s and none answers Puku's Content-Length frame.
+- Six show `MCP RPC timeout: initialize` in Puku's log.
+- **The Go server shows a different message** (`Cannot read properties of undefined (reading 'request')`). Its root cause is the same:
+  the Go SDK exits at once on the first byte (`invalid character 'C' looking for beginning of value`). Puku then hides the
+  real reason behind a second, separate defect, see finding 006.
+- The first Python SDK install resolved to v2, where `FastMCP` was renamed, so I tested both Python 1.30.0 (`mcp<2`) and 2.4.1.
+- The .NET runtime on this machine is 6.0; the C# server built and ran on it.
+- Servers ran from throwaway folders; the temporary `~/.puku/mcp.json` was removed after each test.
 
 ## Strongest evidence: the exact bytes, and a controlled A/B in Puku
 Two things were still indirect: the bytes Puku sends (I had only read the source), and whether framing is the *cause*
@@ -124,7 +124,7 @@ Write each outgoing stdio message as one line of JSON ending in `\n`, as the spe
 styles, so only `encodeFrame` and its use in `client.ts` need to change (or add a per-server option).
 
 ## Not yet checked
-- Go and Rust servers, and Python SDK v2.
+- Rust and Java servers (no Rust toolchain installed; Java skipped).
 - Whether any real server works in Puku today (I found none that does).
 - Whether Puku's Marketplace or proxy path (`proxyClient.ts`) behaves differently from the stdio path in `client.ts`.
 - Whether a newer Puku version already changed this.
