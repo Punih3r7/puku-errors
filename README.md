@@ -12,8 +12,6 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 
 | # | Claim | How it was checked | Confidence |
 |---|---|---|---|
-| 001 | One "No active subscription" then success | Only a chat screenshot seen earlier; **no log trace** | Low: anecdote |
-| 002 | New Chat starts on Puku-ai 2.8, not Opus 4.8 | Observed once; consistent with the build log (prompt 1 ran on Puku-ai 2.8); may be by design | Medium |
 | 003 | Edit tools failed on "stale context" | Exact text found in Puku's log (15:59:06 UTC); cause of the mismatch not isolated | High that it happened, unknown why |
 | 004 | 21 agent mistakes, 1 editor failure | Tally of the agent's own bug log; categories are my judgement | Medium: self-reported |
 | 005 | MCP client sends Content-Length frames, stdio server times out | Source read (`jsonrpc.ts` `encodeFrame`, `client.ts` write), log shows 3 timeouts, repro run before/after fix | High on our server; **not tested on a third-party server** |
@@ -24,10 +22,10 @@ None of these is a security vulnerability. 005 is the only one with a plausible 
 
 ## Index
 
+Numbering starts at 003: findings 001 and 002 were withdrawn (not real issues) and deleted.
+
 | # | Finding | Evidence |
 |---|---|---|
-| 001 | Subscription error, then success | self-observed |
-| 002 | Model not kept across New Chat | self-observed |
 | 003 | Edit tools fail on stale context | log text + screenshot |
 | 004 | Agent error profile over a 3-hour build | chart |
 | 005 | MCP client sends Content-Length frames | log, repro, screenshots |
