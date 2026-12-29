@@ -123,3 +123,9 @@ Security re-scan: no new secrets, no eval/innerHTML. V6 is still open (.verify/ 
 - **P5/P12 again:** `node .verify/gameplay/record.mjs 150` was left stuck in `running` (no exit code).
 
 The editor has been idle for about 7 minutes. No new vulnerabilities: no source files changed, no secrets. V6 is still open.
+
+## Update 11:46 (20-minute check)
+
+- **P13 broken output video:** `ffprobe` on `docs/arena-shooter-gameplay.mp4` failed with "Invalid data found when processing input" (exit 1). The file is unreadable, probably because the `record.mjs` run (the one stuck in `running` at 11:26, see P5/P12) never finalised it. The agent was checking whether `record.mjs` was still alive when this happened.
+
+The editor is active again (idle 104 s). No new vulnerabilities: no source files changed, no secrets. V6 is still open.
