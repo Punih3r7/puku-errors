@@ -84,3 +84,14 @@ The chat shows `pukuSummarization ... summary_plus_truncation` three times in on
 ## Not covered
 
 I only read events up to the moment I looked; the chat was still running. Counts for tool errors come from the log's `isError` flag and shell `outcome`/`exitCode`, so errors the agent hid inside `echo exit=0` or `| tail` are undercounted (P7 shows one).
+
+## Update 2026-12-29 08:38 (check every 10 minutes)
+
+Log positions 351,787 to 362,822 (about 11,000 new events; the chat was still working, last event 2 s earlier).
+
+| What | Detail |
+|---|---|
+| New P1 case (now 5 in total) | `create_file` refused again for `project/games/arena-shooter/test/smoke.mjs`: "A different file already exists ... Read it and use an edit tool." The agent keeps trying to create files it already wrote. |
+| New P5 case (now 5 in total) | A render started with `npx --yes explainroo render ...` stayed in state `running` with no completion event. |
+| New work area | The chat moved on to a new folder, `project/games/arena-shooter/`. It is not covered by the first vulnerability review, so I will scan it when the chat finishes. |
+| Context summaries | none new in this window |
