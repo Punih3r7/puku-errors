@@ -116,3 +116,10 @@ Puku is working again. New events since the last check:
 - **P8 again:** the context was summarised once more.
 
 Security re-scan: no new secrets, no eval/innerHTML. V6 is still open (.verify/ and the mp4s are untracked and not gitignored).
+
+## Update 11:26 (20-minute check)
+
+- **P11 again:** `read_file` on `/tmp/gp.png` was blocked as outside the workspace (permission_denied). The agent keeps writing screenshots to /tmp and then cannot read them.
+- **P5/P12 again:** `node .verify/gameplay/record.mjs 150` was left stuck in `running` (no exit code).
+
+The editor has been idle for about 7 minutes. No new vulnerabilities: no source files changed, no secrets. V6 is still open.
