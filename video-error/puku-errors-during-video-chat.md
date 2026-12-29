@@ -1,0 +1,86 @@
+# Errors Puku hit while working on the video (from its own chat log)
+
+- **Date:** 2026-12-29
+- **Chat:** the Puku chat working in `project/` (model: `deepseek-flash`, about 12,300 log events). It is the chat that built the Raft Chaos Arena videos.
+- **Source:** `~/.config/Puku/puku-chat-progress.sqlite`, read-only, while the chat was running. Nothing in the editor or the project was touched.
+- **Counts:** 142 tool calls, 5 tool errors, 16 shell commands that did not end in success, 3 automatic context summarisations.
+
+## Summary
+
+| # | What happened | Count | Kind |
+|---|---|---:|---|
+| P1 | `create_file` refused: a different file already exists | 4 | Puku tool error |
+| P2 | Puku was blocked from writing outside the open project | 1 | Puku permission rule |
+| P3 | Shell command denied by the permission policy (`kill`/`pkill` of its own server) | 1 | Puku permission rule |
+| P4 | A 10-minute video render was aborted about 26 seconds before the end | 2 aborted | Puku shell tool |
+| P5 | Shell calls that stayed in state `running` and never reported completion | 4 | Puku shell tool |
+| P6 | The agent's own edits broke a script (syntax or "substring not found") | 4 | Agent mistake, repeated |
+| P7 | Other failed commands (missing file, `timeout` kill, `ffmpeg` input) | 4 | Agent mistake / environment |
+| P8 | Context summarised three times in one video job | 3 | Context limit |
+
+## P1 - `create_file` refuses to replace an existing file (4 times)
+
+```text
+Error (file_exists): A different file already exists: .../project/.verify/video/record.mjs.
+No write was performed. Read it and use an edit tool. Use overwrite: true only when ...
+```
+
+Same error for `scenes.js` and `script.md` (arena) and `script.md` (lantern). The tool does the safe thing, but the agent tried to create the same files again each time, so it did not know they already existed (a symptom of P8: after context was summarised it forgot what it had written).
+
+## P2 - writes outside the open folder are blocked
+
+```text
+Error (permission_denied): Path "/home/punisher/.puku/skills/subclip-video-editor" is outside the
+active workspace (.../project). Use a path inside this project. Do not retry this path through shell ...
+```
+
+The agent tried to install a "skill" into `~/.puku/skills`. This is the same rule I hit in the benchmark when writing `qwen-result.json` next to the repo. It is a sensible guard, but the message tells the agent not to retry through the shell, so work that legitimately needs a file outside the folder has to be moved by the user.
+
+## P3 - the agent cannot stop the server it started
+
+```text
+outcome: denied
+. To stop your own server, use await_shell with stop:true and the background terminal id returned to this run.
+```
+
+`kill <pid>; pkill -f "playwright_chromium..."` was denied. This matches the leftover demo web server (`http.server 8765`) still running after the work: the agent could not stop it with `kill`, and the process was started in a way that did not give it a terminal id to stop.
+
+## P4 - a render was aborted just before it finished (2 aborted)
+
+`npx --yes explainroo render videos/lantern ...` was aborted at `frames 5658/5900 (9.4 fps, about 26s left)`, and an earlier `record.mjs` run was aborted the same way. About 10 minutes of rendering was thrown away, and the command was started again. The log does not say who aborted it (stop button, a timeout, or a new prompt interrupting the run).
+
+## P5 - shell calls stuck in `running` (4)
+
+Four calls (`record.mjs`, `explainroo render` twice, and a `tool-results` read) never got a completion event and were later followed by a new command. Long jobs run in the background and nothing tells the agent or the user that one has finished or died; the agent has to poll with `await_shell`.
+
+## P6 - the agent's own edits broke the recorder (4)
+
+```text
+SyntaxError: Unexpected token ']'      at checkSyntax (node:internal/main/check_syntax:84:5)
+SyntaxError: Unexpected token '}'
+ValueError: substring not found        (python heredoc patch, twice)
+```
+
+The agent patched `record.mjs` with `python3 - <<PY ... str.replace` scripts. When the search text was not found, or the replacement left unbalanced brackets, it failed. The earlier review notes the same pattern: a `str.replace` without a count once duplicated a block 39,606 times and destroyed the file, which Puku then had to rebuild. The built-in edit tools (`replace_string_in_file`) were used only 5 times against 18 `create_file` and many shell patches.
+
+## P7 - other failures
+
+| Command | Result |
+|---|---|
+| `ffmpeg -i bed.wav ...` in `/tmp/raft-video` | `Error opening input file bed.wav: No such file or directory` (and the shell still reported `exit=0` because of the trailing `echo`) |
+| `ls /tmp/vu-probe.png` after `timeline_view.py` | exit 2, the image was never written |
+| `timeout 300 npx tsx src/experiment.ts` | exit 143, killed by its own 300 s timeout |
+| first `grep -n "name: 'outro'" ... record.mjs` | exit 1, pattern not found |
+
+## P8 - context summarised 3 times
+
+The chat shows `pukuSummarization ... summary_plus_truncation` three times in one video task (log positions 214461, 338650 and 345688). After each one the agent repeated work (P1) and lost track of ports and files it had started (P3).
+
+## Also noted while reading the log
+
+- `fetch_webpage` was called 4 times with an empty `query` field in the log, so the log does not show which URLs were fetched.
+- The render step runs `npx --yes explainroo ...`, which downloads and runs an npm package without pinning a version or asking. This is a supply-chain risk and belongs with the vulnerability review in `vulnerability-review.md`.
+
+## Not covered
+
+I only read events up to the moment I looked; the chat was still running. Counts for tool errors come from the log's `isError` flag and shell `outcome`/`exitCode`, so errors the agent hid inside `echo exit=0` or `| tail` are undercounted (P7 shows one).
