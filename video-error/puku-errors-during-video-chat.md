@@ -138,3 +138,14 @@ Puku is working again after about 3 hours 20 minutes idle (the last event before
 - **P12 again:** the `explainroo render` shell call is `running` with no exit code.
 
 No new vulnerabilities: no source files changed and no secrets. V6 is still open.
+
+## Update 21:46 (20-minute check)
+
+Puku is working again (last event 4 s before the check). Five new tool errors:
+
+- **P11 again (4×):** `read_file` blocked as outside the workspace (permission_denied) on `/home/punisher/.puku/skills/video-use/SKILL.md`, `/tmp/xp/explainer-sheet.jpg`, `/tmp/xp/gameplay-sheet.jpg` and `/home/punisher/.npm/_npx/.../explainroo/docs/product-demos.md`. The agent keeps reading skill docs, npm packages and /tmp previews that the workspace sandbox does not allow.
+- **P15 attachment too large:** `read_context_artifact` failed with "File exceeds the 16 MiB attachment read limit. Attach a smaller excerpt." The agent tried to attach a large file (probably a video or contact sheet) as context.
+
+Note: the first P11 hit shows the chat uses a `video-use` skill from `~/.puku/skills`, so some of these videos may have been made with that skill.
+
+No new vulnerabilities: no source files changed and no secrets. V6 is still open.
