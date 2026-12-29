@@ -105,3 +105,14 @@ Log positions 367,782 to 372,613. The last chat event was 187 s before the check
 | New error type, **P9** | `apply_patch` failed with `Error (invalid_arguments): Incomplete patch. The last received line was "       }`,". No files changed. Send a smaller complete hunk ending with *** End Patch on its own line, or use replace_string_in...` |
 
 **P9 - truncated patch.** The patch the model sent was cut off in the middle of a line, so the tool rejected the whole patch and changed nothing (the safe outcome). Large patches are the likely cause: the model's output was cut before it finished, and the agent has to notice the error and resend a smaller hunk. Together with P1 and P6 it shows the agent's file-editing step is its weakest part in this job.
+
+## Update 10:46 (20-minute check)
+
+Puku is working again. New events since the last check:
+
+- **P10 read_file refused (oversize image):** "Render a smaller project PNG or JPEG (up to 2 MiB) and read that preview." The agent tried to read an image over the 2 MiB limit.
+- **P11 read_file outside workspace:** `/tmp/tide@26.jpg` was blocked (permission_denied). Same class as P2: the agent writes previews to /tmp and then cannot read them back.
+- **P12 shell call stuck `running`:** `npx --yes explainroo render ...` (also the unpinned-package risk V7).
+- **P8 again:** the context was summarised once more.
+
+Security re-scan: no new secrets, no eval/innerHTML. V6 is still open (.verify/ and the mp4s are untracked and not gitignored).
