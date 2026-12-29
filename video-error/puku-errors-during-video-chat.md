@@ -129,3 +129,12 @@ The editor has been idle for about 7 minutes. No new vulnerabilities: no source 
 - **P13 broken output video:** `ffprobe` on `docs/arena-shooter-gameplay.mp4` failed with "Invalid data found when processing input" (exit 1). The file is unreadable, probably because the `record.mjs` run (the one stuck in `running` at 11:26, see P5/P12) never finalised it. The agent was checking whether `record.mjs` was still alive when this happened.
 
 The editor is active again (idle 104 s). No new vulnerabilities: no source files changed, no secrets. V6 is still open.
+
+## Update 15:26 (20-minute check)
+
+Puku is working again after about 3 hours 20 minutes idle (the last event before this was at 12:06).
+
+- **P14 reading output of a running command:** a tool call was refused with "The preceding command is still running. Wait for its completion before reading its output files." The agent tried to read the output files of `npx --yes explainroo render` before the render finished (same render that appears as P12).
+- **P12 again:** the `explainroo render` shell call is `running` with no exit code.
+
+No new vulnerabilities: no source files changed and no secrets. V6 is still open.
