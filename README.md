@@ -22,6 +22,7 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 006 | A server that exits during connect is reported as a TypeError | Reproduced with `node -e "process.exit(3)"`; mechanism read from `client.ts` | High (reproduced); low-medium impact |
 | 007 | Servers start one at a time; a hanging one delays the rest by about 60 s | Two timed tests plus the `autostartAll` source | High (measured) |
 | 008 | A missing command is reported as a 60 s timeout | One repro; mechanism inferred from the source | Medium-high |
+| 009 | Asking for a skill in words never loads it: the read tool refuses the skill file as "outside the active workspace"; the `/` menu route works | Puku log (3 of 3 plus 1 earlier), stored chat records, 3+3+3 controlled runs | High (happens); medium on bug vs design |
 
 None of these is a confirmed security vulnerability. (One open question, whether Puku asks before launching commands from a project's `.puku/mcp.json`, is in [puku-info/05](puku-info/05-limitations-and-gotchas.md), row 8.) 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
 
@@ -38,5 +39,6 @@ None of these is a confirmed security vulnerability. (One open question, whether
 | 006 | Server exit reported as a TypeError | repro, source, screenshot |
 | 007 | MCP servers start one at a time (60 s head-of-line delay) | timestamps, source, screenshot |
 | 008 | Missing command reported as a 60 s timeout | repro, screenshot |
+| 009 | Skill files blocked by the workspace boundary; "use the X skill" never loads | log, stored records, 9 timed runs, screenshot |
 
 Raw data lives in `data/`, images in `screenshots/`. Images that are renderings of captured text, not window captures, say so in the finding.

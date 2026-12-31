@@ -38,6 +38,8 @@ that path. Findings are in [../findings](../README.md).
 |---|---|---|
 | 15 | Most errors in a 3-hour build were the model's: wrong tests, wrong assumptions, an overstated claim. Only 1 of 21 was an editor tool failure | [finding 002](../findings/002-agent-error-profile-over-a-3-hour-unattended-build.md) (self-reported) |
 | 16 | An unattended run needs a supervisor: Puku stops when it asks you something, and a fresh chat is needed for each queued job | **Observed** |
+| 17 | A skill asked for in words ("use the review skill") is not loaded: the read tool refuses the skill file as outside the workspace, and the chat shows no error. The `/` menu route works | **Observed** ([finding 009](../findings/009-skill-files-blocked-by-the-workspace-boundary.md)) |
+| 18 | A new chat's model is not reliable: most new chats showed Puku-ai 2.8, one showed the previous chat's Opus 4.8 | **Observed** (4 chats) |
 
 ## What I did not test
 Rust and Java MCP servers, URL-based (HTTP) MCP servers that need OAuth, other operating systems, other Puku versions, plan

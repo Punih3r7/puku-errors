@@ -39,6 +39,7 @@ Rows 2 and 7 each cover more than one video, which is why ten rows make twelve v
 
 - **Wall time** is the real clock time from the start to the end of each Puku chat run. It is not a measure of any one component.
 - **It includes everything in that run:** the model thinking and writing, tools running (recording, rendering, converting video), waiting for approval or input, and time when nothing was happening.
+- **Caveat found later:** Puku's log shows its attempt to read `video-use/SKILL.md` was **refused** ("outside the active workspace") on 2026-12-29 21:36. If that is the run labelled "video-use (read only)", the skill text never reached the model. See [finding 009](../findings/009-skill-files-blocked-by-the-workspace-boundary.md).
 - **A skill adds almost nothing.** A Puku skill is a packaged set of instructions the agent loads and reads (see [document 3](03-tools-skills-and-extensions.md)). It does not run by itself or on its own clock. Reading one costs a request or two and a few thousand tokens.
 - **Here no skill did any work.** Nine of the ten rows say `none`. Row 8 says `video-use (read only)`: the skill file was read, and its helper was run once against a video that was already finished. It did not make the video.
 - **So the 1,234 minutes are the agent and its tools.** The videos were made by scripts (`record.mjs`) and the explainroo CLI, driven by the model.
