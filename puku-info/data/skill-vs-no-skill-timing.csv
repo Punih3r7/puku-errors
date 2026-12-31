@@ -1,0 +1,7 @@
+run,arm,model,puku_worked_for,seconds_puku,seconds_poller,skill_file_read_status
+A1,review skill,Opus 4.8 Auto,2m31s,151,150,failed
+B1,no skill,Opus 4.8 Auto,3m14s,194,193,none
+A2,review skill,Opus 4.8 Auto,2m10s,130,128,failed
+B2,no skill,Opus 4.8 Auto,1m7s,67,66,none
+A3,review skill,Opus 4.8 Auto,2m32s,152,150,failed
+B3,no skill,Opus 4.8 Auto,1m25s,85,81,none

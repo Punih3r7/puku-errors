@@ -24,6 +24,7 @@ Anything I could not find says so. Numbers can change in another version, so che
 | 7 | [**Usage and plan limits**](07-usage-and-plan.md) | the limits per model and what this build used |
 | 8 | [**Model comparison**](08-model-comparison.md) | the four models side by side, with what is and is not known |
 | 9 | [**Video runs: requests, tokens, time**](09-video-runs-usage.md) | what twelve video jobs cost, and whether the time is the editor's or a skill's |
+| 10 | [**Skill vs no skill: timing test**](10-skill-vs-no-skill-test.md) | six timed runs, and whether the skill file really loaded |
 | D | [**Diagrams**](diagrams/README.md) | all diagrams in one place, each with a link to where it is used |
 
 The bugs behind the gotchas are written up in [../findings](../README.md).
