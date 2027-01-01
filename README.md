@@ -23,6 +23,8 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 007 | Servers start one at a time; a hanging one delays the rest by about 60 s | Two timed tests plus the `autostartAll` source | High (measured) |
 | 008 | A missing command is reported as a 60 s timeout | One repro; mechanism inferred from the source | Medium-high |
 | 009 | Asking for a skill in words never loads it: the read tool refuses the skill file as "outside the active workspace"; the `/` menu route works | Puku log (3 of 3 plus 1 earlier), stored chat records, 3+3+3 controlled runs | High (happens); medium on bug vs design |
+| 010 | The red "reconnecting, Retry Send" banner stayed up 14+ minutes while the agent was editing; the queued message then sent itself | Two screenshots, file modification times, no "reconnect" line in the logs | High (happened); low on cause |
+| 011 | A hung test command held the turn ~10 min; one failing check held it 1h37 until I interrupted | Process list (573 s), screenshots, file times | High (happened); agent behavior, not a crash |
 
 None of these is a confirmed security vulnerability. (One open question, whether Puku asks before launching commands from a project's `.puku/mcp.json`, is in [puku-info/05](puku-info/05-limitations-and-gotchas.md), row 8.) 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
 
@@ -40,5 +42,7 @@ None of these is a confirmed security vulnerability. (One open question, whether
 | 007 | MCP servers start one at a time (60 s head-of-line delay) | timestamps, source, screenshot |
 | 008 | Missing command reported as a 60 s timeout | repro, screenshot |
 | 009 | Skill files blocked by the workspace boundary; "use the X skill" never loads | log, stored records, 9 timed runs, screenshot |
+| 010 | "Puku is reconnecting" banner stays up 14+ minutes while the agent works | 2 screenshots, file times, log search |
+| 011 | Agent waited 10 min on a hung command and spent 1h37 on one failing check | process list, screenshots, timeline |
 
 Raw data lives in `data/`, images in `screenshots/`. Images that are renderings of captured text, not window captures, say so in the finding.
