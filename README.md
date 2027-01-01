@@ -27,7 +27,7 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 011 | A hung test command held the turn ~10 min; one failing check held it 1h37 until I interrupted | Process list (573 s), screenshots, file times | High (happened); agent behavior, not a crash |
 | 012 | Third-person camera goes ~15 m under the ground when looking down; Puku's own 34-check playtest never tried it | Measured camera vs ground heights, 3 screenshots | High (measured); medium on cause of the miss |
 | 013 | The player character faces backwards (face toward the camera while walking away) | Code lines + marked screenshot from Puku's own run | High (code and screenshots agree); fixed by Puku after my prompt |
-| 014 | New car model only on parked/player cars; traffic cars still the old boxy model; a slab sticks out at the front | Code (`life.js` vs `vehicles.js`) + marked screenshot | High (code); look is a judgement |
+| 014 | New car model only on parked/player cars; traffic cars still the old boxy model; a slab sticks out at the front | Code (`life.js` vs `vehicles.js`) + marked screenshot | High (code); look is a judgement; fixed by Puku after my prompt |
 
 None of these is a confirmed security vulnerability. (One open question, whether Puku asks before launching commands from a project's `.puku/mcp.json`, is in [puku-info/05](puku-info/05-limitations-and-gotchas.md), row 8.) 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
 
