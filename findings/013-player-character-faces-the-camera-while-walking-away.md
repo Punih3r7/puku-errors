@@ -28,6 +28,10 @@ Puku looked at these screenshots during its "Polish and verify" turn ("Read 3 fi
 - The fix is one line (add `Math.PI` to the rotation). I did not apply it, because Puku does the building. I will ask Puku to fix it and record the result below.
 - I read the code and looked at screenshots; I did not play the game.
 
+## Follow-up: fixed by Puku
+
+I sent Puku the bug. It added a half turn (`character.root.rotation.y = state.yaw + Math.PI`, `src/player.js` line 259) and a facing check to its test script. Screenshot after the fix: [013b](../screenshots/013b-after-fix.png), the back of the head now faces the camera. Time from my message to the finished fix: about 20 minutes.
+
 ## Related
 
 [Finding 012](012-game-shipped-with-camera-under-the-ground-despite-34-passing-checks.md): the look-down camera bug. Puku's fix works: `screenshots/012b-look-down-fixed-by-puku.png` shows the road and the character from above.

@@ -50,3 +50,13 @@ All are refusals that changed nothing, the same kind as the ones in [finding 004
 - I checked: Puku's own screenshots, the file modification times, the running processes during the hang, and Puku's log for failed tool calls.
 - I did not: play the game, run Puku's test script myself, read the game's source, measure the frame rate, or compare with another model.
 - The "about 5 hours" is clock time, including the time I spent waiting, and is not a measure of the model's work.
+
+## Round 2 (2027-01-02): look-down fix, lobby, realistic textures
+
+Requested by the user: fix the camera going under the ground when looking down ([finding 012](../findings/012-game-shipped-with-camera-under-the-ground-despite-34-passing-checks.md)), add a lobby (map, time of day, character, vehicle, shooting options) and make the 3D look more real. Puku did all of it, with three prompts sent one after another (about 2 hours 40 minutes from the first prompt to the last checks).
+
+Puku's own report: lobby appears first and START enters the game; the camera stays above the road when looking down (camera height 28.15 against ground 21.40); the car drives; shooting hits a target; no console errors; 43 of 43 checks in the full suite. It listed its own caveats: the three lobby "maps" are only different spawn points on the one island, and the first textured screenshot had asphalt that was far too bright.
+
+Bugs I found while supervising: [013](../findings/013-player-character-faces-the-camera-while-walking-away.md) (character faces backwards; fixed by Puku) and [014](../findings/014-new-car-model-only-on-some-cars-and-a-slab-sticks-out.md) (two car models).
+
+Screenshots (Puku's own, resized): `screenshots/game2-lobby.png`, `game2-look-down.png`, `game2-textures.png`, `game2-shooting.png`, `game2-driving.png`. I did not play the game myself.
