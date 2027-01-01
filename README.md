@@ -26,6 +26,7 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 010 | The red "reconnecting, Retry Send" banner stayed up 14+ minutes while the agent was editing; the queued message then sent itself | Two screenshots, file modification times, no "reconnect" line in the logs | High (happened); low on cause |
 | 011 | A hung test command held the turn ~10 min; one failing check held it 1h37 until I interrupted | Process list (573 s), screenshots, file times | High (happened); agent behavior, not a crash |
 | 012 | Third-person camera goes ~15 m under the ground when looking down; Puku's own 34-check playtest never tried it | Measured camera vs ground heights, 3 screenshots | High (measured); medium on cause of the miss |
+| 013 | The player character faces backwards (face toward the camera while walking away) | Code lines + marked screenshot from Puku's own run | High (code and screenshots agree) |
 
 None of these is a confirmed security vulnerability. (One open question, whether Puku asks before launching commands from a project's `.puku/mcp.json`, is in [puku-info/05](puku-info/05-limitations-and-gotchas.md), row 8.) 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
 
@@ -46,5 +47,6 @@ None of these is a confirmed security vulnerability. (One open question, whether
 | 010 | "Puku is reconnecting" banner stays up 14+ minutes while the agent works | 2 screenshots, file times, log search |
 | 011 | Agent waited 10 min on a hung command and spent 1h37 on one failing check | process list, screenshots, timeline |
 | 012 | Game camera goes under the ground when looking down; own tests missed it | measured heights, screenshots |
+| 013 | Player character faces backwards in third person | code, marked screenshot |
 
 Raw data lives in `data/`, images in `screenshots/`. Images that are renderings of captured text, not window captures, say so in the finding.
