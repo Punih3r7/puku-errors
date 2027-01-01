@@ -27,3 +27,5 @@ Puku's final report for the "Polish and verify" turn lists what works and what d
 ## Follow-up: fixed by Puku
 
 I sent Puku the bug. `buildTrafficCar` in `src/life.js` now calls `buildCarMesh`, the bumper slab was changed, and Puku added a check for it (its polish script reported 12 of 12). After-fix screenshot: [014b](../screenshots/014b-after-fix.png): the traffic car on the right now has the same rounded body and rims as the parked car. Time from my message to the finished fix: about 25 minutes. The full game test suite was slower during this, because Puku started a second heavy headless test while the first was still running (two browsers at about 180% CPU each, machine load about 10); that was not logged as a separate finding because both runs finished.
+
+Puku's own final note: `npm run build` is clean, and the full `scripts/verify.mjs` suite was **not re-run** after this change (its polish script covers the same car and traffic paths). I did not re-run it either.
