@@ -19,3 +19,7 @@ The same spot as `bike.png` (57, 23, -24, "Riding", objective "Reach the nest"),
 - The three figures could be the freakers (for example sleeping ones). If so they do not look infected or different from the survivors in the camp.
 - I did not run the game to see the horde. The numbers in Puku's report come from its own test probe, and I cannot confirm them.
 - So the fair statement is: the screenshot does not back up the horde claim.
+
+## Follow-up: fixed, verified by me in the running game
+
+Puku changed the freakers (pale skin, near-black torn clothes, hunched run) and re-staged the capture, but its test browser stalled before it could retake `freaker-horde.png`, and it said so itself ("I can't claim the new horde framing is verified"). I captured it myself: [021b](../screenshots/021b-horde-after-fix.png). Measured in the running game: 55 freakers, 40 awake and chasing, 40 within 40 m of the player. The screenshot shows a group of pale freakers in black clothes running at the player, clearly different from the survivors. So the claim is now backed by a picture, and the fix worked.

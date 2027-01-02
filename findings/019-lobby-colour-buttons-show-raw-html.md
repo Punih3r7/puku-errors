@@ -28,3 +28,7 @@ Puku looked at this screenshot during its own verification ("The lobby renders c
 - Only this row is affected. The other rows (map, time, outfit, bike model, difficulty) render as text correctly.
 - I did not play the lobby in a real browser, only looked at the screenshot and the code.
 - I will send this to Puku to fix and record the result below.
+
+## Follow-up: fixed by Puku (12:29)
+
+Puku replaced the HTML string with a real swatch element. After-fix screenshot: [019b](../screenshots/019b-lobby-after-fix.png). The raw tags are gone. One small leftover: each colour name is shown **twice** on its button ("Rust Rust", "Matte Black Matte Black"). Time from my message to the fix: about 15 minutes (sent 12:17, lobby recaptured 12:29).

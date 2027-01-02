@@ -24,3 +24,7 @@ Puku's final report says combat works ("a shot drops a freaker 190 to 164 hp") a
 
 - One set of captures, all at the same spot (57, 23, -24).
 - I will send this to Puku to fix and record the result below.
+
+## Follow-up: mostly fixed by Puku; I checked in the running game
+
+Puku's report: the pistol model is now at pistol size (scale 0.42, lower right) and hidden while riding unless aiming; the help line moved to the bottom-left strip and fades after 9 s (measured: no overlap with the vital bars); the bike spawn is nudged away from town colliders (0 hits). Puku could not retake its own screenshots (its test browser stalled), so I captured the running game myself: [022](../screenshots/022-after-fix-dark-panel-white-slab-bike-log.png) and [021b](../screenshots/021b-horde-after-fix.png). The giant pistol block and the text over the fuel bar are gone. **The bike still overlaps a log** in my capture (right edge of 022), so that part is not fully fixed. See [finding 022](022-after-fix-dark-panel-white-slab-bike-log.md).
