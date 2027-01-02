@@ -1,0 +1,31 @@
+# 015. "Couldn't reach the model" stops a long build, with a manual "Try again" button
+
+**Puku Editor 1.110.29 · DeepSeek-Flash Auto · confidence: high that it happened; cause unknown · impact: the agent stops until a human clicks**
+
+![marked screenshot](../screenshots/015-network-error-stops-the-agent-mid-build.png)
+
+## What happened
+
+During the "make it more realistic" build (a turn that had run about 1h45m), Puku stopped and showed: "Couldn't reach the model. A network error stopped the request after retries. Check your connection, then try again." with a **Try again** button. The last file it saved was at 09:05 and I found it stopped at 09:20, so it sat idle for up to 15 minutes until my 10-minute check.
+
+## Checked on my side
+
+At the moment I found it: `github.com` returned 200 and a ping to 1.1.1.1 took 5 ms. So my internet was up. I cannot tell whether the model service was down, rate limited, or whether Puku's own connection dropped.
+
+## What I did
+
+Pressed **Try again**. Puku resumed ("Thinking it through") and continued the build.
+
+## What I expected
+
+An automatic retry after a longer pause (the message says it already retried), or at least a notification that the work had stopped. Someone who leaves a long build running would come back to a stopped agent without knowing.
+
+## Related
+
+[Finding 010](010-reconnecting-banner-stays-up-while-the-agent-works.md) is the opposite problem: a "reconnecting" banner shown while the agent was working fine.
+
+## Caveats
+
+- One occurrence. I do not know how often it happens.
+- The exact time of the error is not known, only the window (last save 09:05, found 09:20).
+- I cannot see Puku's network log from the model side, so the cause is not known.

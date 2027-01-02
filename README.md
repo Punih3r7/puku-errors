@@ -28,6 +28,8 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 012 | Third-person camera goes ~15 m under the ground when looking down; Puku's own 34-check playtest never tried it | Measured camera vs ground heights, 3 screenshots | High (measured); medium on cause of the miss |
 | 013 | The player character faces backwards (face toward the camera while walking away) | Code lines + marked screenshot from Puku's own run | High (code and screenshots agree); fixed by Puku after my prompt |
 | 014 | New car model only on parked/player cars; traffic cars still the old boxy model; a slab sticks out at the front | Code (`life.js` vs `vehicles.js`) + marked screenshot | High (code); look is a judgement; fixed by Puku after my prompt |
+| 015 | "Couldn't reach the model" stopped a long build until a human pressed Try again; my own network was fine | Marked screenshot, ping and github check | High (happened); cause unknown |
+| 016 | The plan counter stayed at "1/7" for the whole 1h45m build | 11 screenshots over 1h40m, marked screenshot | High (happened); low impact |
 
 None of these is a confirmed security vulnerability. (One open question, whether Puku asks before launching commands from a project's `.puku/mcp.json`, is in [puku-info/05](puku-info/05-limitations-and-gotchas.md), row 8.) 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
 
@@ -50,5 +52,7 @@ None of these is a confirmed security vulnerability. (One open question, whether
 | 012 | Game camera goes under the ground when looking down; own tests missed it | measured heights, screenshots |
 | 013 | Player character faces backwards in third person | code, marked screenshot |
 | 014 | Two car models on one street (traffic cars not updated) | code, marked screenshot |
+| 015 | "Couldn't reach the model" stopped the build; needed a manual Try again | marked screenshot, my network check |
+| 016 | Plan counter stuck at 1/7 for a 1h45m build | 11 checks, marked screenshot |
 
 Raw data lives in `data/`, images in `screenshots/`. Images that are renderings of captured text, not window captures, say so in the finding.
