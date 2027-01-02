@@ -20,7 +20,7 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 004 | 19 tool failures, all safe refusals | Counted from Puku's logs, de-duplicated by call id, data file included | High (count); no failure rate possible |
 | 005 | Harmless startup `[error]` noise | Counted from logs; cause of the 400 unknown | Medium: low impact |
 | 006 | A server that exits during connect is reported as a TypeError | Reproduced with `node -e "process.exit(3)"`; mechanism read from `client.ts` | High (reproduced); low-medium impact |
-| 007 | Servers start one at a time; a hanging one delays the rest by about 60 s | Two timed tests plus the `autostartAll` source | High (measured) |
+| 007 | Servers start one at a time; a hanging one delays the rest by about 60 s | Two timed tests plus the `autostartAll` source | High (measured); fixed by Puku and verified by me |
 | 008 | A missing command is reported as a 60 s timeout | One repro; mechanism inferred from the source | Medium-high |
 | 009 | Asking for a skill in words never loads it: the read tool refuses the skill file as "outside the active workspace"; the `/` menu route works | Puku log (3 of 3 plus 1 earlier), stored chat records, 3+3+3 controlled runs | High (happens); medium on bug vs design |
 | 010 | The red "reconnecting, Retry Send" banner stayed up 14+ minutes while the agent was editing; the queued message then sent itself | Two screenshots, file modification times, no "reconnect" line in the logs | High (happened); low on cause |
@@ -35,7 +35,7 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 019 | New lobby shows raw `<span ...>` HTML text on the bike colour buttons | Puku's own screenshot (marked) + the code line | High (screenshot and code agree); fixed by Puku (names now shown twice) |
 | 020 | In Puku's Days Gone screenshots the pistol is a giant block (~25% of screen), help text overlaps the fuel bar, the bike clips through a bench | Three of Puku's own screenshots, marked | High (visible); not played; mostly fixed by Puku, bike-log overlap remains |
 | 021 | `freaker-horde.png` shows no horde (same view as `bike.png`) | Puku's screenshot vs its report, marked | High (screenshot); fixed and verified by me (40 chasing) |
-| 022 | At start three freakers are already chasing from 4 m (look like a dark panel and white slab next to the camera); bike still overlaps a log | Running-game measurement (HUD hidden) + marked screenshots | High (measured) |
+| 022 | At start three freakers are already chasing from 4 m (look like a dark panel and white slab next to the camera); bike still overlaps a log | Running-game measurement (HUD hidden) + marked screenshots | High (measured); fixed by Puku and verified by me |
 
 None of these is a confirmed security vulnerability. (One open question, whether Puku asks before launching commands from a project's `.puku/mcp.json`, is in [puku-info/05](puku-info/05-limitations-and-gotchas.md), row 8.) 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
 
