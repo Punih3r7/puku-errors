@@ -35,3 +35,11 @@ An automatic retry after a longer pause (the message says it already retried), o
 ![second time](../screenshots/015b-second-network-error.png)
 
 The same message appeared again, about 1h40m after the first, in a different chat turn (the "glitch fix" build, at plan step 10/10, during the final polish run). My network check at that moment: `github.com` returned 200 and a ping took 62 ms. I pressed **Try again** and Puku resumed. So it has now happened **twice in about 2 hours** of building, each time needing a person to click. The exact time of the error is not known, only that it was before 11:11.
+
+## Third occurrence (2027-01-02 11:51), different message
+
+![third time](../screenshots/015c-third-connection-error.png)
+
+"The connection closed while receiving the model response." with the same **Try again** button, in the middle of the "Days Gone" build (plan step 1 of 9, Puku was writing its next step). Three failures in about 2h30m of building, each needing a person to click.
+
+What I measured at that moment: this PC is on Wi-Fi only (`wlan0`), signal **-41 dBm** (strong), and a 10-packet ping to 1.1.1.1 lost **0 packets** (average 15 ms, worst 45 ms). So my local connection looked healthy. That makes the cause more likely to be on the path to the model service or Puku's own connection handling, but I cannot prove which. I still cannot see the model side.
