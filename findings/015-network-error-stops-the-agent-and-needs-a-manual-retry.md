@@ -29,3 +29,9 @@ An automatic retry after a longer pause (the message says it already retried), o
 - One occurrence. I do not know how often it happens.
 - The exact time of the error is not known, only the window (last save 09:05, found 09:20).
 - I cannot see Puku's network log from the model side, so the cause is not known.
+
+## Second occurrence (2027-01-02 11:11)
+
+![second time](../screenshots/015b-second-network-error.png)
+
+The same message appeared again, about 1h40m after the first, in a different chat turn (the "glitch fix" build, at plan step 10/10, during the final polish run). My network check at that moment: `github.com` returned 200 and a ping took 62 ms. I pressed **Try again** and Puku resumed. So it has now happened **twice in about 2 hours** of building, each time needing a person to click. The exact time of the error is not known, only that it was before 11:11.
