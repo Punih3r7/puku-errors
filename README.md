@@ -20,7 +20,7 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 004 | 19 tool failures, all safe refusals | Counted from Puku's logs, de-duplicated by call id, data file included | High (count); no failure rate possible |
 | 005 | Harmless startup `[error]` noise | Counted from logs; cause of the 400 unknown | Medium: low impact |
 | 006 | A server that exits during connect is reported as a TypeError | Reproduced with `node -e "process.exit(3)"`; mechanism read from `client.ts` | High (reproduced); low-medium impact |
-| 007 | Servers start one at a time; a hanging one delays the rest by about 60 s | Two timed tests plus the `autostartAll` source | High (measured); fixed by Puku and verified by me |
+| 007 | Servers start one at a time; a hanging one delays the rest by about 60 s | Two timed tests plus the `autostartAll` source | High (measured) |
 | 008 | A missing command is reported as a 60 s timeout | One repro; mechanism inferred from the source | Medium-high |
 | 009 | Asking for a skill in words never loads it: the read tool refuses the skill file as "outside the active workspace"; the `/` menu route works | Puku log (3 of 3 plus 1 earlier), stored chat records, 3+3+3 controlled runs | High (happens); medium on bug vs design |
 | 010 | The red "reconnecting, Retry Send" banner stayed up 14+ minutes while the agent was editing; the queued message then sent itself | Two screenshots, file modification times, no "reconnect" line in the logs | High (happened); low on cause |
