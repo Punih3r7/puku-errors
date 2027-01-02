@@ -30,7 +30,7 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 014 | New car model only on parked/player cars; traffic cars still the old boxy model; a slab sticks out at the front | Code (`life.js` vs `vehicles.js`) + marked screenshot | High (code); look is a judgement; fixed by Puku after my prompt |
 | 015 | "Couldn't reach the model" stopped a long build until a human pressed Try again; my own network was fine | Marked screenshot, ping and github check | High (happened); cause unknown |
 | 016 | The plan counter stayed at "1/7" for the whole 1h45m build | 11 screenshots over 1h40m, marked screenshot | High (happened); low impact |
-| 017 | At game start the player stands inside the chosen car (0 m apart); camera pushed in | Measured positions in the running game + marked screenshot | High (measured) |
+| 017 | At game start the player stands inside the chosen car (0 m apart); camera pushed in | Measured positions in the running game + marked screenshot | High (measured); fixed by Puku after my prompt |
 
 None of these is a confirmed security vulnerability. (One open question, whether Puku asks before launching commands from a project's `.puku/mcp.json`, is in [puku-info/05](puku-info/05-limitations-and-gotchas.md), row 8.) 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
 

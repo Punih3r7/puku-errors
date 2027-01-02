@@ -31,3 +31,7 @@ Puku's tests passed (lobby first, START works, car drives). None of them looks a
 - I used the default lobby choices (Town Center). Other maps may be fine.
 - I measured in a headless browser with software rendering; positions are exact, but the camera look depends on the screen size.
 - I will send this to Puku to fix and record the result below.
+
+## Follow-up: fixed by Puku
+
+I sent Puku the bug. It moved the chosen car to 4.2 m from the player and cleared a parked car that still blocked the camera (`placeBeside` now avoids the camera corridor). Puku measured the camera boom at full length (5.2 m) itself. I measured independently afterwards: nearest car **4.2 m** (was 0 m), next car 10.2 m. After-fix screenshot: [017b](../screenshots/017b-after-fix.png). Time from my message to a measured fix: about 1 hour 5 minutes (sent 09:36, confirmed 10:10), most of it spent on the camera blocker and then on test capture stalls.
