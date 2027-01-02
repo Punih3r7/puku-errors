@@ -33,6 +33,8 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 017 | At game start the player stands inside the chosen car (0 m apart); camera pushed in | Measured positions in the running game + marked screenshot | High (measured); fixed by Puku after my prompt |
 | 018 | After a network error the "reconnecting" banner blocked sending for ~4 min; the send button and Retry did nothing, Enter worked | 3 screenshots, timestamps | High (happened); cause unknown |
 | 019 | New lobby shows raw `<span ...>` HTML text on the bike colour buttons | Puku's own screenshot (marked) + the code line | High (screenshot and code agree) |
+| 020 | In Puku's Days Gone screenshots the pistol is a giant block (~25% of screen), help text overlaps the fuel bar, the bike clips through a bench | Three of Puku's own screenshots, marked | High (visible); not played |
+| 021 | `freaker-horde.png` shows no horde (same view as `bike.png`) | Puku's screenshot vs its report, marked | High (screenshot); horde itself not tested |
 
 None of these is a confirmed security vulnerability. (One open question, whether Puku asks before launching commands from a project's `.puku/mcp.json`, is in [puku-info/05](puku-info/05-limitations-and-gotchas.md), row 8.) 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
 
@@ -60,5 +62,7 @@ None of these is a confirmed security vulnerability. (One open question, whether
 | 017 | Player spawns inside the chosen car | measured positions, marked screenshot |
 | 018 | "Reconnecting" banner blocks sending for minutes after a network error | screenshots, timeline |
 | 019 | Lobby colour buttons show raw HTML | marked screenshot, code |
+| 020 | Giant pistol block, HUD text over fuel bar, bike clipping | marked screenshot |
+| 021 | Horde screenshot shows no horde | marked screenshot vs report |
 
 Raw data lives in `data/`, images in `screenshots/`. Images that are renderings of captured text, not window captures, say so in the finding.
