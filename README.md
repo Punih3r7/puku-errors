@@ -31,6 +31,7 @@ Scope: reliability and behavior of the editor on the author's own machine. No at
 | 015 | "Couldn't reach the model" stopped a long build until a human pressed Try again; my own network was fine | Marked screenshot, ping and github check | High (happened); cause unknown |
 | 016 | The plan counter stayed at "1/7" for the whole 1h45m build | 11 screenshots over 1h40m, marked screenshot | High (happened); low impact |
 | 017 | At game start the player stands inside the chosen car (0 m apart); camera pushed in | Measured positions in the running game + marked screenshot | High (measured); fixed by Puku after my prompt |
+| 018 | After a network error the "reconnecting" banner blocked sending for ~4 min; the send button and Retry did nothing, Enter worked | 3 screenshots, timestamps | High (happened); cause unknown |
 
 None of these is a confirmed security vulnerability. (One open question, whether Puku asks before launching commands from a project's `.puku/mcp.json`, is in [puku-info/05](puku-info/05-limitations-and-gotchas.md), row 8.) 003 is the only one with a plausible product-level defect. It is now confirmed on the official SDK server and is ready to report privately to the maintainers.
 
@@ -56,5 +57,6 @@ None of these is a confirmed security vulnerability. (One open question, whether
 | 015 | "Couldn't reach the model" stopped the build; needed a manual Try again | marked screenshot, my network check |
 | 016 | Plan counter stuck at 1/7 for a 1h45m build | 11 checks, marked screenshot |
 | 017 | Player spawns inside the chosen car | measured positions, marked screenshot |
+| 018 | "Reconnecting" banner blocks sending for minutes after a network error | screenshots, timeline |
 
 Raw data lives in `data/`, images in `screenshots/`. Images that are renderings of captured text, not window captures, say so in the finding.
